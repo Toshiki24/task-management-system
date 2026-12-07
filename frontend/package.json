@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "^3.1168.0",
-    "iron-session": "9.1.0",
+    "iron-session": "9.1.1",
     "next": "15.5.29",
     "qrcode": "^1.5.4",
     "react": "19.3.1",
@@ -27,7 +27,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "audit-ci": "^7.1.0",
+    "audit-ci": "^7.1.1",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "tailwindcss": "^4",
