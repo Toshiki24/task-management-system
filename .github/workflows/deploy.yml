@@ -1,6 +1,11 @@
 # バックエンドAPI(Lambda)のデプロイ。設計: aws-architecture.md 8章・4.9、security-review-2.md SEC2-05。
-# main への push(backend 変更時)で、イメージをビルドして ECR にプッシュし、Lambda のイメージを更新する。
+# イメージをビルドして ECR にプッシュし、Lambda のイメージを更新する。
 # AWS 認証は GitHub OIDC(一時的な認証情報)。アクセスキーは保存しない。
+#
+# ★ AWS での一般公開は終了したため、自動デプロイ(main への push)は無効化しています。
+#    本番インフラは撤去済みで、このワークフローは CD パイプラインの記録として残しています。
+#    AWS 環境を再構築して再び運用する場合は、下の `on:` に push トリガーを戻してください
+#    (そのとき下記 GitHub Variables も必要)。現状は手動実行(workflow_dispatch)のみ。
 #
 # 必要な GitHub Variables(Settings > Secrets and variables > Actions > Variables):
 #   AWS_ROLE_ARN         … terraform output github_actions_role_arn
@@ -11,12 +16,9 @@
 
 name: Deploy API (Lambda)
 
+# AWS 公開終了につき自動デプロイは停止。手動実行のみ(再運用時に push トリガーを復活させる)。
 on:
-  push:
-    branches: [main]
-    paths:
-      - "backend/**"
-      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
 
 # 最小権限: OIDC トークンの発行と、チェックアウトの読み取りのみ(SEC2-05)
 permissions:
